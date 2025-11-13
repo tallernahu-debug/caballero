@@ -1,0 +1,174 @@
+:root{
+  --player-size:90px;
+  --platform-h:20px;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  background: linear-gradient(#7fe7d8, #79c9ff);
+  font-family: sans-serif;
+}
+
+/* todo el mundo xd */
+#viewport{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+
+#world{
+  position:absolute;
+  left:0;
+  top:0;
+  width:8000px;
+  height:100vh;
+  transform:translateX(0px);
+  transition: transform 0.02s linear;
+  background-repeat: repeat-x;
+  background-size: contain;
+  background-position: 0 0;
+}
+
+/* Fondo infinito */
+#background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#background img {
+  display: block;
+  float: left;
+}
+
+
+#background .bg-tile {
+  height: 100%;
+  width: auto;
+}
+
+
+/* interfaz */
+#hud {
+  position:fixed;
+  top:10px;
+  left:10px;
+  z-index:1000;
+  color:white;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+  font-weight:bold;
+}
+
+#vidas { font-size:20px; }
+
+#mensaje {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#ff3b3b;
+  font-size:48px;
+  font-weight:900;
+  text-shadow: 0 3px 0 rgba(0,0,0,.4);
+  display:none;
+  z-index:2000;
+}
+
+/* nosotros */
+#player{
+  position:absolute;
+  width:var(--player-size);
+  height:var(--player-size);
+  bottom:0;
+  left:100px;
+  z-index:800;
+  transition: filter 0.12s linear;
+  will-change: transform;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#player img {
+  width:100%;
+  height:100%;
+  display:block;
+  user-select:none;
+  pointer-events:none;
+}
+
+
+#player.walk { animation: walkAnim 0.6s steps(6) infinite; }
+#player.jump { filter: brightness(1.1) saturate(1.2); transform: translateY(-4px); }
+#player.fall { filter: contrast(1.05) brightness(.95); transform: translateY(0); }
+#player.attack { filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); transform: scale(1.02); }
+#player.hurt { filter: hue-rotate(-80deg) brightness(1.2); }
+
+@keyframes walkAnim {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-4px) }
+  100% { transform: translateY(0) }
+}
+
+/* equipo (espada blabla y eso */
+#sword, #lance {
+  position:absolute;
+  z-index:790;
+  display:none;
+  pointer-events:none;
+}
+#sword img { width:100%; height:100%; display:block; }
+#lance { background:black; }
+
+/* los tipos malos */
+.enemy {
+  position:absolute;
+  bottom:0;
+  width:100px;
+  height:90px;
+  z-index:700;
+  transition: filter 0.12s linear;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:bold;
+}
+.enemy.big { width:140px; height:150px; background:#bb2b2b; font-size:18px; }
+.enemy.rojo { background:#c22b2b; }
+
+/* piso */
+.plataforma {
+  position:absolute;
+  height:var(--platform-h);
+  z-index:600;
+  border-top:3px solid rgba(255,255,255,0.06);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+  height: 20px;
+  background-image: url("pasto2.png");
+  background-size: cover; /* o 'repeat-x' si querés que se repita horizontalmente */
+  background-repeat: no-repeat;
+  border: none;
+
+
+}
+
+.debug-box { position:absolute; border:1px dashed rgba(255,255,255,0.1); pointer-events:none; }
+
+@media (max-width:600px){
+  :root{ --player-size:68px; }
+}
+
+.enemy img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* o "cover" si querés que rellene todo */
+  image-rendering: pixelated; /* mantiene estilo pixel art */
+}
+

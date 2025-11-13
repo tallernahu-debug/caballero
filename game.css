@@ -1,0 +1,41 @@
+.body{
+    background-color: aquamarine;
+}
+
+/* Personaje */
+#player {
+    position: absolute;
+    width: 90px;
+    height: 90px;    
+    bottom: 0;
+    left: 100px;
+}
+/* Espada (aparece solo cuando atacás) */
+#sword {
+    background-color: red;
+    position: absolute;
+    width: 80px; /*largo de espada*/
+    height: 100px; /*ancho*/
+    display: none;
+}
+#slash{
+    width: 100px;
+    height: auto;
+}
+#lance{
+     position: absolute;
+    width: 120px; /*largo de espada*/
+    height: 16px; /*ancho*/
+    background: rgb(0, 0, 0);
+    display: none;
+}
+
+/* Enemigo */
+#enemy {
+    background-color: blue;
+    position: absolute;
+    width: 80px;
+    height: 90px;
+    bottom: 0;
+    left: 500px;
+}

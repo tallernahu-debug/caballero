@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>juegpvoch</title>
+<link rel="stylesheet" href="GAMEV2.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <div id="viewport">
+    <div id="world">
+      <!-- nosotros xdd -->
+      <div id="player" class="idle">
+        <img src="caballeroQuietoDerecha.gif" alt="caballero">
+      </div>
+
+      <!-- la espada y lanaz(q no use mas xdd) -->
+      <div id="sword"><img src="corte.gif" alt="slash"></div>
+      <div id="lance"></div>
+
+      <!-- pisos -->
+      <div class="plataforma" style="left:400px;bottom:200px;width:300px;"></div>
+      <div class="plataforma" style="left:900px;bottom:350px;width:250px;"></div>
+
+
+      <audio id="bgMusic" src="soundtrack.mp3" loop></audio>
+      <audio id="hitSound" src="enemyHurt.mp3" preload="auto"></audio>
+
+
+    </div>
+  </div>
+
+  <div id="hud">
+    <div id="vidas"> vida : 5</div>
+  </div>
+  <div id="mensaje">perdiste cfff</div>
+  
+  
+  <script src="GAMEV2.js"></script>
+
+</body>
+</html>
